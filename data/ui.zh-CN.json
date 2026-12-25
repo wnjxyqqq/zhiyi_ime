@@ -90,6 +90,8 @@
     "skin.pinyin_in_box_hint": "打中文时，候选词上面多一行显示正在输入的拼音（按音节分开，和程序里的一样）。程序里的输入文字不变。",
     "skin.expand_on_down": "横排时按 ↓ 展开更多候选",
     "skin.expand_on_down_hint": "横排时按 ↓ 在候选下面展开几行更多候选，每行一页，可用方向键、Tab、滚轮或鼠标选；按 Esc 收起。竖排时 ↓ 仍是下一个候选。",
+    "skin.reverse_vertical_above": "候选框在光标上方时反向排列",
+    "skin.reverse_vertical_above_hint": "竖排候选框位于光标上方时，让 1 号候选靠近光标；候选排序和数字键选择不变。",
     "skin.preview_first": "知意",
     "skin.preview_second": "输入",
     "skin.list_label": "皮肤列表",

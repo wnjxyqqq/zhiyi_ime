@@ -90,6 +90,8 @@
     "skin.pinyin_in_box_hint": "While typing Chinese, a line above the candidates shows the pinyin being typed, split into syllables as in the program. The text typed in the program stays the same.",
     "skin.expand_on_down": "Down opens more candidates (horizontal layout)",
     "skin.expand_on_down_hint": "In the horizontal layout, Down opens rows of more candidates under the bar, one page per row; pick with the arrow keys, Tab, the mouse wheel or a click, and Esc closes them. In the vertical layout Down still moves to the next candidate.",
+    "skin.reverse_vertical_above": "Reverse candidates when the box is above the caret",
+    "skin.reverse_vertical_above_hint": "When a vertical candidate box is above the caret, put candidate 1 nearest the caret. Candidate ordering and number-key selection stay unchanged.",
     "skin.preview_first": "Zhiyi",
     "skin.preview_second": "input",
     "skin.list_label": "Skins",

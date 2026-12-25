@@ -926,6 +926,7 @@ void CandidateWindow::apply_pending_move() {
     if (calculate_target_position(last_caret_rect_, window_rect.right - window_rect.left,
                                   window_rect.bottom - window_rect.top, target)) {
         move_window_now(target.x, target.y);
+        sync_vertical_candidate_order();
     }
     sync_overlays();
 }
@@ -1080,6 +1081,7 @@ void CandidateWindow::show() {
                                       wr.bottom - wr.top,
                                       target)) {
             move_window_now(target.x, target.y);
+            sync_vertical_candidate_order();
         }
         pending_move_ = false;
     }
@@ -1318,6 +1320,21 @@ void CandidateWindow::move_window_now(int x, int y) {
     SetWindowPos(hwnd_, nullptr, x, y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
 }
 
+void CandidateWindow::sync_vertical_candidate_order() {
+    const bool reverse = config_ && config_->reverse_vertical_above &&
+                         layout_orientation_ == "vertical" &&
+                         placement_side_ == CandidatePlacementSide::Above;
+    if (reverse == vertical_candidates_reversed_)
+        return;
+    if (!hwnd_ || candidate_rects_.empty()) {
+        vertical_candidates_reversed_ = reverse;
+        return;
+    }
+    // Re-layout instead of swapping rectangles: each rectangle carries its candidate's measured text.
+    const CandidatePage current = page_;
+    update_content(current);
+}
+
 bool CandidateWindow::calculate_target_position(const RECT& caret_rect, int width, int height,
                                                 POINT& target) {
     ScopedDpiAwarenessContext dpi_context(GetWindowDpiAwarenessContext(hwnd_));
@@ -1441,9 +1458,10 @@ void CandidateWindow::move_to_caret(const RECT& caretRect) {
     if (refresh_dpi_scale()) {
         recreate_renderers_for_dpi();
         update_content(page_);
+    } else {
+        sync_vertical_candidate_order();
     }
 }
-
 void CandidateWindow::move_to_screen_position(int x, int y) {
     if (!hwnd_) {
         return;
@@ -1703,6 +1721,10 @@ void CandidateWindow::update_content(const CandidatePage& page) {
     const bool learning_mode = !config_->chinese_gloss_target.empty() ||
                                !config_->english_gloss_target.empty();
     const int min_gloss_lines = (std::max)(kept_gloss_lines_, learning_mode ? 1 : 0);
+    // Reverse only the visual rows when the configured vertical box is above the caret.
+    const bool reverse_vertical = config_->reverse_vertical_above &&
+                                  layout_orientation_ == "vertical" &&
+                                  placement_side_ == CandidatePlacementSide::Above;
     // Issue #69: the expanded panel (horizontal only). Its width and rows are fixed while it stays
     // open on this page; a new page or closing starts afresh.
     const bool horizontal = layout_orientation_ == "horizontal";
@@ -1760,7 +1782,7 @@ void CandidateWindow::update_content(const CandidatePage& page) {
         }
         return calculate_vertical_layout(
             hdc, page.candidates, config_->font_name, config_->font_size, cfg, window_dpi,
-            letter_labels_, glass_layout);
+            letter_labels_, glass_layout, reverse_vertical);
     };
     LayoutResult lr = calculate_layout();
     // The panel's band lines stay with the panel; the bar keeps its own (closing the panel shows
@@ -2090,6 +2112,7 @@ void CandidateWindow::update_content(const CandidatePage& page) {
     }
 
     candidate_rects_ = std::move(lr.rects);
+    vertical_candidates_reversed_ = reverse_vertical;
     row0_rect_count_ =
         expanded_open_ ? expanded.row0_count : static_cast<int>(candidate_rects_.size());
     visible_candidate_count_ = row0_rect_count_;

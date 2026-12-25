@@ -187,6 +187,7 @@ private:
     void init_d2d_renderer();
     void paint(HDC hdc, const RECT& rect);
     void move_window_now(int x, int y);
+    void sync_vertical_candidate_order();
     bool restore_if_minimized();
     bool calculate_target_position(const RECT& caret_rect, int width, int height, POINT& target);
     // Issue #69: the grid rows the panel opening now gets (`layout` with all it asked for, the
@@ -347,6 +348,7 @@ private:
     bool has_last_caret_rect_ = false;
     RECT last_caret_rect_{};
     CandidatePlacementSide placement_side_ = CandidatePlacementSide::Unset;
+    bool vertical_candidates_reversed_ = false;
     HMONITOR placement_monitor_ = nullptr;
 
     static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp);

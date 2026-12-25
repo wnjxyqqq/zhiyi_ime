@@ -70,7 +70,7 @@ LayoutResult calculate_vertical_layout(HDC hdc,
     const std::vector<Candidate>& candidates,
     const std::string& font_name, int font_size,
     const LayoutConfig& cfg, UINT dpi = USER_DEFAULT_SCREEN_DPI, bool letter_labels = false,
-    const GlassLayout& glass = {});
+    const GlassLayout& glass = {}, bool reverse = false);
 
 } // namespace cxxime
 #endif

@@ -418,6 +418,8 @@ struct Config {
     // later pages under the page). Off, and in the vertical layout: Down is the next candidate.
     // style.expand_on_down.
     bool expand_on_down = true;
+    // style.reverse_vertical_above: put candidate 1 nearest the caret when the vertical window is above it.
+    bool reverse_vertical_above = false;
     std::string render_backend = "d2d";  // gdi | d2d
     // What is typed is shown in the document, underlined (pinyin with syllable boundaries,
     // the English word being typed). Always on, not a setting: the popup-only mode left a

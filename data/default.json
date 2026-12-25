@@ -32,6 +32,7 @@
         "font_point": 14,
         "layout": "vertical",
         "expand_on_down": true,
+        "reverse_vertical_above": false,
         "render_backend": "d2d",
         "candidate_count": 7,
         "preedit_type": "composition",

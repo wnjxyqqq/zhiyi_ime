@@ -48,6 +48,8 @@
           ["xlarge", "general.xlarge"], ["xxlarge", "general.xxlarge"]]) }) +
       row({ anchor: "layout", title: esc(label("general.layout")), desc: esc(t("general.layout_hint")),
         ctl: U.seg("style.layout", [["vertical", "general.vertical"], ["horizontal", "general.horizontal"]]) }) +
+      row({ anchor: "reverse-vertical-above", title: esc(t("skin.reverse_vertical_above")), desc: esc(t("skin.reverse_vertical_above_hint")),
+        ctl: U.sw("style.reverse_vertical_above") }) +
       row({ anchor: "pinyin-in-box", title: esc(t("skin.pinyin_in_box")), desc: esc(t("skin.pinyin_in_box_hint")),
         ctl: U.sw("style.pinyin_in_candidates") }) +
       row({ anchor: "expand-on-down", title: esc(t("skin.expand_on_down")), desc: esc(t("skin.expand_on_down_hint")),
@@ -236,6 +238,7 @@
     { id: "skin-list", title: "skin.card", desc: "skin.card_hint", options: ["skin.builtin_light", "skin.builtin_dark", "skin.use", "skin.import", "skin.rename", "skin.delete", "skin.refresh", "skin.open_folder"], keywords: "皮肤 外观 主题 配色 候选框颜色 skin theme color" },
     { id: "font-size", title: "general.font_size", path: "style.font_point", options: ["general.xsmall", "general.small", "general.medium", "general.large", "general.xlarge", "general.xxlarge"], keywords: "字号 字体大小 文字大小 font size" },
     { id: "layout", title: "general.layout", desc: "general.layout_hint", path: "style.layout", options: ["general.vertical", "general.horizontal"], keywords: "竖排 横排 排列 方向 layout vertical horizontal" },
+    { id: "reverse-vertical-above", title: "skin.reverse_vertical_above", desc: "skin.reverse_vertical_above_hint", path: "style.reverse_vertical_above", keywords: "竖排 上方 光标 候选顺序 1号候选 反向 reverse above caret candidate order" },
     { id: "pinyin-in-box", title: "skin.pinyin_in_box", desc: "skin.pinyin_in_box_hint", path: "style.pinyin_in_candidates", keywords: "拼音 输入码 编码 候选框 显示拼音 上方 预编辑 pinyin preedit composition input code" },
     { id: "expand-on-down", title: "skin.expand_on_down", desc: "skin.expand_on_down_hint", path: "style.expand_on_down", keywords: "展开 更多候选 下箭头 方向键 候选面板 多行 翻页 微信 expand more candidates down arrow panel grid" },
     { id: "page-size", title: "general.page_size", path: "engine.page_size", keywords: "候选个数 每页 数量 candidates per page" },
